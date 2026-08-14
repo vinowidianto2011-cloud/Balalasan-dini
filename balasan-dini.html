@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Untuk Dini — A Little Memory</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap');
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+:root{
+    --paper:#f4ead7;
+    --paper2:#ead9bd;
+    --ink:#44372f;
+    --brown:#735746;
+    --red:#874b4b;
+    --shadow:rgba(48,34,26,.28);
+}
+
+body{
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 20% 20%,rgba(255,255,255,.5),transparent 25%),
+      radial-gradient(circle at 80% 80%,rgba(112,70,45,.15),transparent 30%),
+      #302820;
+    color:var(--ink);
+    font-family:'Playfair Display',serif;
+    overflow-x:hidden;
+}
+
+/* =========================
+   GRAIN / VINTAGE EFFECT
+========================= */
+
+body:before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    opacity:.12;
+    z-index:100;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+}
+
+/* =========================
+   INTRO / ENVELOPE
+========================= */
+
+.intro{
+    position:fixed;
+    inset:0;
+    z-index:50;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+      radial-gradient(circle,#554438,#211b17 75%);
+    transition:1s;
+}
+
+.intro.hide{
+    opacity:0;
+    pointer-events:none;
+}
+
+.envelope-wrap{
+    text-align:center;
+}
+
+.envelope{
+    width:300px;
+    height:195px;
+    background:#d5b894;
+    position:relative;
+    margin:auto;
+    box-shadow:0 25px 50px rgba(0,0,0,.45);
+    cursor:pointer;
+    transform:rotate(-2deg);
+    transition:.5s;
+}
+
+.envelope:hover{
+    transform:rotate(1deg) scale(1.04);
+}
+
+.envelope:before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:#c9a77e;
+    clip-path:polygon(0 0,50% 55%,100% 0);
+    z-index:3;
+}
+
+.envelope:after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:#ead4b2;
+    clip-path:polygon(0 100%,0 35%,50% 72%,100% 35%,100% 100%);
+    z-index:2;
+}
+
+.seal{
+    position:absolute;
+    width:52px;
+    height:52px;
+    border-radius:50%;
+    background:#874b4b;
+    color:#f7e9d3;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:24px;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-20%);
+    z-index:5;
+    box-shadow:0 5px 12px rgba(0,0,0,.25);
+}
+
+.envelope-title{
+    margin-top:35px;
+    color:#ead7bb;
+    font-family:'Caveat',cursive;
+    font-size:27px;
+}
+
+.envelope-sub{
+    color:#b9a692;
+    margin-top:5px;
+    font-size:11px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+}
+
+/* =========================
+   BOOK
+========================= */
+
+.book{
+    width:min(94vw,470px);
+    margin:35px auto;
+    position:relative;
+    display:none;
+}
+
+.book.show{
+    display:block;
+    animation:bookIn 1s ease;
+}
+
+@keyframes bookIn{
+    from{
+        opacity:0;
+        transform:translateY(40px) rotate(2deg);
+    }
+    to{
+        opacity:1;
+        transform:none;
+    }
+}
+
+.page{
+    min-height:680px;
+    position:relative;
+    padding:50px 28px;
+    overflow:hidden;
+
+    background:
+      linear-gradient(90deg,rgba(90,55,35,.08),transparent 12%,transparent 88%,rgba(90,55,35,.08)),
+      repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 31px,
+        rgba(100,70,50,.055) 32px
+      ),
+      var(--paper);
+
+    box-shadow:
+      0 20px 45px rgba(0,0,0,.35),
+      inset 0 0 45px rgba(90,55,35,.12);
+
+    display:none;
+}
+
+.page.active{
+    display:block;
+    animation:pageIn .7s ease;
+}
+
+@keyframes pageIn{
+    from{
+        opacity:0;
+        transform:rotateY(-8deg) translateX(20px);
+    }
+    to{
+        opacity:1;
+        transform:none;
+    }
+}
+
+/* torn paper */
+.page:before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    right:0;
+    height:13px;
+    background:
+      linear-gradient(135deg,transparent 7px,var(--paper) 0) 0 0/18px 13px repeat-x;
+}
+
+.number{
+    position:absolute;
+    right:25px;
+    top:25px;
+    font-family:'Caveat',cursive;
+    font-size:18px;
+    color:#9b8069;
+}
+
+/* =========================
+   PAGE 1
+========================= */
+
+.date{
+    text-align:center;
+    color:#98745d;
+    letter-spacing:4px;
+    font-size:10px;
+    text-transform:uppercase;
+}
+
+.main-title{
+    text-align:center;
+    font-family:'DM Serif Display',serif;
+    font-size:48px;
+    line-height:.95;
+    margin-top:30px;
+    color:#513c31;
+}
+
+.main-title em{
+    color:var(--red);
+}
+
+.hand{
+    font-family:'Caveat',cursive;
+    font-size:27px;
+    text-align:center;
+    margin-top:22px;
+    transform:rotate(-2deg);
+}
+
+.divider{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin:30px 0;
+    color:#a1846c;
+}
+
+.divider:before,
+.divider:after{
+    content:"";
+    height:1px;
+    background:#bda58c;
+    flex:1;
+}
+
+.intro-text{
+    text-align:center;
+    line-height:1.9;
+    font-size:14px;
+}
+
+/* =========================
+   STICKERS
+========================= */
+
+.sticker{
+    position:absolute;
+    padding:8px 12px;
+    background:#d7b27e;
+    font-family:'Caveat',cursive;
+    font-size:19px;
+    box-shadow:2px 4px 8px var(--shadow);
+}
+
+.sticker.one{
+    left:12px;
+    top:115px;
+    transform:rotate(-12deg);
+}
+
+.sticker.two{
+    right:10px;
+    bottom:100px;
+    transform:rotate(8deg);
+    background:#c78d88;
+    color:#fff4e9;
+}
+
+/* =========================
+   PHOTO
+========================= */
+
+.photo-area{
+    margin:35px auto;
+    width:88%;
+    position:relative;
+}
+
+.photo{
+    background:#fffdf7;
+    padding:12px 12px 48px;
+    box-shadow:0 12px 20px rgba(45,30,20,.25);
+    transform:rotate(-3deg);
+}
+
+.photo img{
+    width:100%;
+    height:320px;
+    object-fit:cover;
+    display:block;
+    filter:sepia(.12) contrast(.95);
+}
+
+.photo-caption{
+    position:absolute;
+    bottom:14px;
+    left:0;
+    right:0;
+    text-align:center;
+    font-family:'Caveat',cursive;
+    font-size:23px;
+    color:#624a3c;
+}
+
+.tape{
+    position:absolute;
+    width:85px;
+    height:27px;
+    background:rgba(218,187,130,.7);
+    z-index:3;
+}
+
+.tape.a{
+    top:-13px;
+    left:35%;
+    transform:rotate(-4deg);
+}
+
+.tape.b{
+    bottom:28px;
+    right:-18px;
+    transform:rotate(12deg);
+}
+
+/* =========================
+   LETTER
+========================= */
+
+.letter{
+    margin-top:30px;
+    font-size:14px;
+    line-height:2;
+}
+
+.letter .opening{
+    font-family:'Caveat',cursive;
+    font-size:29px;
+    color:var(--red);
+    margin-bottom:12px;
+}
+
+.letter p{
+    margin-bottom:18px;
+}
+
+.quote{
+    border-left:3px solid var(--red);
+    padding:10px 15px;
+    margin:25px 0;
+    font-family:'DM Serif Display',serif;
+    font-style:italic;
+    font-size:18px;
+    color:#704941;
+}
+
+/* =========================
+   MEMORY PAGE
+========================= */
+
+.memory-title{
+    font-family:'DM Serif Display',serif;
+    font-size:36px;
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.memory-card{
+    border:1px solid #c5a98c;
+    padding:20px;
+    position:relative;
+    background:rgba(255,250,239,.5);
+}
+
+.memory-card:after{
+    content:"MEMORY";
+    position:absolute;
+    right:-8px;
+    top:20px;
+    padding:5px 12px;
+    background:#874b4b;
+    color:#f5dfc4;
+    font-size:9px;
+    letter-spacing:2px;
+    transform:rotate(5deg);
+}
+
+.memory-card p{
+    font-family:'Caveat',cursive;
+    font-size:24px;
+    line-height:1.5;
+    margin-bottom:18px;
+}
+
+.small-note{
+    font-size:12px;
+    line-height:1.8;
+}
+
+/* =========================
+   FINAL PAGE
+========================= */
+
+.final{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.final-heart{
+    font-size:65px;
+    color:var(--red);
+    animation:pulse 1.8s infinite;
+}
+
+@keyframes pulse{
+    50%{transform:scale(1.12);}
+}
+
+.final h2{
+    font-family:'DM Serif Display',serif;
+    font-size:38px;
+    margin:20px 0;
+}
+
+.final p{
+    max-width:320px;
+    line-height:1.9;
+    font-size:14px;
+}
+
+.signature{
+    font-family:'Caveat',cursive;
+    font-size:30px;
+    margin-top:35px;
+    color:var(--red);
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:15px;
+}
+
+.nav button{
+    border:0;
+    background:#6e5140;
+    color:#f8e9d3;
+    padding:11px 18px;
+    border-radius:3px;
+    cursor:pointer;
+    font-family:'Playfair Display',serif;
+}
+
+.nav button:disabled{
+    opacity:.3;
+}
+
+.dots{
+    display:flex;
+    gap:6px;
+}
+
+.dot{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:#b99b7e;
+}
+
+.dot.active{
+    background:#874b4b;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:430px){
+    .book{
+        width:94vw;
+    }
+
+    .page{
+        min-height:650px;
+        padding:45px 22px;
+    }
+
+    .main-title{
+        font-size:42px;
+    }
+
+    .photo img{
+        height:275px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div class="intro" id="intro">
+
+    <div class="envelope-wrap">
+
+        <div class="envelope" onclick="openBook()">
+
+            <div class="seal">♡</div>
+
+        </div>
+
+        <div class="envelope-title">
+            ada sesuatu untuk kamu...
+        </div>
+
+        <div class="envelope-sub">
+            tap the envelope
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     SCRAPBOOK
+========================= -->
+
+<div class="book" id="book">
+
+
+<!-- PAGE 1 -->
+<section class="page active">
+
+    <span class="number">01</span>
+
+    <div class="sticker one">for you ♡</div>
+    <div class="sticker two">memories</div>
+
+    <div class="date">
+        14 • 08 • 2026
+    </div>
+
+    <h1 class="main-title">
+        A Little<br>
+        <em>Memory</em>
+    </h1>
+
+    <div class="hand">
+        untuk Dini...
+    </div>
+
+    <div class="divider">♡</div>
+
+    <p class="intro-text">
+        Aku nggak tahu harus membalas pesanmu
+        dengan kata-kata seperti apa.
+        Jadi aku memilih membuat sesuatu
+        yang mungkin bisa menyimpan
+        jawabanku dengan cara yang berbeda.
+    </p>
+
+    <div class="divider">✦</div>
+
+    <p class="hand">
+        baca pelan-pelan ya.
+    </p>
+
+</section>
+
+
+<!-- PAGE 2 FOTO -->
+<section class="page">
+
+    <span class="number">02</span>
+
+    <h2 class="memory-title">
+        One of our memories
+    </h2>
+
+    <div class="photo-area">
+
+        <div class="tape a"></div>
+
+        <div class="photo">
+
+            <!-- GANTI FOTO DI SINI -->
+            <img src="foto-kenangan.jpg"
+                 alt="Foto kenangan">
+
+            <div class="photo-caption">
+                one moment, one memory.
+            </div>
+
+        </div>
+
+    </div>
+
+    <p class="hand" style="text-align:center;">
+        “beberapa kenangan memang
+        nggak perlu dilupakan.”
+    </p>
+
+</section>
+
+
+<!-- PAGE 3 -->
+<section class="page">
+
+    <span class="number">03</span>
+
+    <div class="letter">
+
+        <div class="opening">
+            Dini,
+        </div>
+
+        <p>
+            Makasih yaa...
+            sudah mengingat ulang tahunku
+            dan masih mau meluangkan waktu
+            untuk menulis semua kata-kata itu.
+        </p>
+
+        <p>
+            Jujur, aku baca semuanya lebih dari
+            sekali. Ada beberapa bagian yang
+            bikin aku kembali mengingat
+            banyak hal tentang kita.
+        </p>
+
+        <div class="quote">
+            “Walaupun sekarang kita sudah
+            nggak sama lagi, bukan berarti
+            semua yang pernah kita punya
+            menjadi nggak berarti.”
+        </div>
+
+        <p>
+            Kita memang sudah berjalan
+            masing-masing sekarang.
+            Tapi aku tetap menghargai
+            semua cerita yang pernah kita
+            jalani bersama.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- PAGE 4 -->
+<section class="page">
+
+    <span class="number">04</span>
+
+    <div class="letter">
+
+        <div class="opening">
+            tentang kita...
+        </div>
+
+        <p>
+            Aku juga nggak akan bilang kalau
+            semuanya mudah dilupakan.
+            Ada masa ketika seseorang pernah
+            begitu dekat, lalu tiba-tiba menjadi
+            seseorang yang cuma bisa kita ingat.
+        </p>
+
+        <p>
+            Tapi mungkin memang ada hal-hal
+            yang harus kita biarkan berjalan
+            sesuai waktunya.
+        </p>
+
+        <div class="quote">
+            “Kalau suatu hari nanti kita
+            dipertemukan lagi, semoga kita
+            sudah menjadi versi terbaik
+            dari diri kita masing-masing.”
+        </div>
+
+        <p>
+            Bukan janji.
+            Bukan juga sebuah kepastian.
+            Cuma sebuah kemungkinan kecil
+            yang aku biarkan tetap ada.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- PAGE 5 -->
+<section class="page">
+
+    <span class="number">05</span>
+
+    <h2 class="memory-title">
+        Things I remember
+    </h2>
+
+    <div class="memory-card">
+
+        <p>
+            Aku masih ingat bagaimana
+            kita pernah tertawa karena
+            hal-hal kecil.
+        </p>
+
+        <p>
+            Aku masih ingat obrolan yang
+            dulu terasa biasa,
+            tapi sekarang justru menjadi
+            sesuatu yang berharga.
+        </p>
+
+        <p>
+            Dan aku masih ingat bahwa
+            pernah ada waktu ketika
+            kita saling menjadi rumah
+            satu sama lain.
+        </p>
+
+        <div class="small-note">
+            Mungkin sekarang semuanya sudah berbeda.
+            Tapi aku memilih mengingatnya sebagai
+            bagian baik dari hidupku.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PAGE 6 -->
+<section class="page">
+
+    <span class="number">06</span>
+
+    <div class="letter">
+
+        <div class="opening">
+            satu hal lagi...
+        </div>
+
+        <p>
+            Kamu pernah bilang supaya aku
+            jangan merasa sendirian.
+            Terima kasih untuk itu.
+        </p>
+
+        <p>
+            Aku juga berharap kamu jangan
+            pernah merasa sendirian.
+            Kalau dunia sedang terasa berat,
+            semoga selalu ada sesuatu yang
+            membuat kamu kembali tersenyum.
+        </p>
+
+        <p>
+            Jaga diri baik-baik.
+            Jangan lupa makan.
+            Jangan terlalu sering begadang.
+            Dan jangan lupa bahagia.
+        </p>
+
+        <div class="divider">♡</div>
+
+        <p class="hand" style="text-align:center;">
+            semoga kamu selalu baik-baik saja.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- PAGE 7 -->
+<section class="page">
+
+    <span class="number">07</span>
+
+    <div class="letter">
+
+        <div class="opening">
+            terima kasih...
+        </div>
+
+        <p>
+            Terima kasih karena pernah hadir.
+        </p>
+
+        <p>
+            Terima kasih karena pernah menjadi
+            bagian dari hari-hariku.
+        </p>
+
+        <p>
+            Terima kasih untuk semua tawa,
+            semua cerita, bahkan semua hal
+            yang pernah membuat kita belajar.
+        </p>
+
+        <div class="quote">
+            “Tidak semua orang yang kita cintai
+            harus tinggal selamanya.
+            Tapi bukan berarti kehadiran mereka
+            tidak pernah berarti.”
+        </div>
+
+        <p>
+            Kamu pernah berarti.
+            Dan mungkin akan selalu menjadi
+            salah satu bagian kecil dari
+            cerita hidupku.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- PAGE 8 -->
+<section class="page final">
+
+    <span class="number">08</span>
+
+    <div class="final-heart">♡</div>
+
+    <h2>
+        Sampai jumpa,<br>
+        kalau memang waktunya.
+    </h2>
+
+    <p>
+        Untuk sekarang,
+        mari kita jalani hidup kita masing-masing.
+        Kalau suatu hari takdir membawa kita
+        kembali ke tempat yang sama,
+        semoga saat itu kita sudah menjadi
+        dua orang yang lebih baik.
+    </p>
+
+    <div class="signature">
+        — Vyno
+    </div>
+
+    <div class="hand">
+        keep the good memories.
+    </div>
+
+</section>
+
+
+<!-- NAVIGATION -->
+<div class="nav">
+
+    <button id="prev" onclick="prevPage()">
+        ← Back
+    </button>
+
+    <div class="dots" id="dots"></div>
+
+    <button id="next" onclick="nextPage()">
+        Next →
+    </button>
+
+</div>
+
+</div>
+
+
+<script>
+
+let current = 0;
+
+const pages = document.querySelectorAll(".page");
+const dots = document.getElementById("dots");
+
+function createDots(){
+
+    pages.forEach((_,i)=>{
+
+        const dot = document.createElement("div");
+
+        dot.className = "dot";
+
+        if(i === 0)
+            dot.classList.add("active");
+
+        dots.appendChild(dot);
+
+    });
+
+}
+
+function updatePage(){
+
+    pages.forEach((page,i)=>{
+
+        page.classList.toggle(
+            "active",
+            i === current
+        );
+
+    });
+
+    document.querySelectorAll(".dot").forEach((dot,i)=>{
+
+        dot.classList.toggle(
+            "active",
+            i === current
+        );
+
+    });
+
+    document.getElementById("prev").disabled =
+        current === 0;
+
+    document.getElementById("next").disabled =
+        current === pages.length - 1;
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+function nextPage(){
+
+    if(current < pages.length - 1){
+
+        current++;
+
+        updatePage();
+
+    }
+
+}
+
+function prevPage(){
+
+    if(current > 0){
+
+        current--;
+
+        updatePage();
+
+    }
+
+}
+
+function openBook(){
+
+    document.getElementById("intro")
+        .classList.add("hide");
+
+    document.getElementById("book")
+        .classList.add("show");
+
+}
+
+createDots();
+
+updatePage();
+
+</script>
+
+</body>
+</html>
